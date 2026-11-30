@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Del Plato al Suelo 2035 · Feria AGROLAB</title>
+<meta name="description" content="Simulación de decisiones sobre compostaje de residuos de comedor y regeneración de suelos institucionales. Feria AGROLAB 2035, Escuela de Tecnología de Alimentos, UCR.">
+<meta name="theme-color" content="#0b120e">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b120e'/%3E%3Cpath d='M20 40c0-12 8-20 24-20 0 14-8 22-20 22' fill='none' stroke='%23c8f169' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='44' r='4' fill='%23c8f169'/%3E%3C/svg%3E">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Del Plato al Suelo 2035 — hoja de estilos única, sin dependencias
+   Paleta: suelo + laboratorio. Todo offline, sin fuentes externas.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --bg:#0b120e;
+  --bg2:#0e1712;
+  --panel:#121e18;
+  --panel2:#16241d;
+  --line:rgba(200,241,105,.16);
+  --line2:rgba(240,255,235,.09);
+  --ink:#eef4ea;
+  --muted:#a5b9ac;
+  --dim:#7f9287;
+  --lime:#c8f169;
+  --lime-2:#a9d84f;
+  --sky:#84d8ff;
+  --mint:#5ee6b5;
+  --amber:#ffc46b;
+  --red:#ff7a6b;
+  --violet:#c0a8ff;
+  --r:20px;
+  --maxw:1160px;
+  --shadow:0 30px 70px -34px rgba(0,0,0,.95);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+html.big{font-size:18.5px}
+body{
+  margin:0;min-height:100dvh;
+  font-family:var(--sans);
+  background:var(--bg);color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* fondo: dos halos + retícula tenue, sin imágenes */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 8% -12%, rgba(58,110,66,.42) 0%, rgba(11,18,14,0) 62%),
+    radial-gradient(900px 520px at 96% -6%, rgba(120,96,32,.30) 0%, rgba(11,18,14,0) 58%),
+    radial-gradient(900px 700px at 50% 118%, rgba(28,74,54,.35) 0%, rgba(11,18,14,0) 60%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:
+    linear-gradient(rgba(200,241,105,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,241,105,.045) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+::selection{background:rgba(200,241,105,.28)}
+
+/* ── estructura ─────────────────────────────────────────────── */
+.shell{
+  position:relative;z-index:1;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 22px;
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 2px 10px;flex:0 0 auto;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{
+  width:40px;height:40px;flex:0 0 auto;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(160deg, rgba(200,241,105,.22), rgba(200,241,105,.04));
+  border:1px solid var(--line);
+}
+.mark svg{width:22px;height:22px;display:block}
+.brand b{display:block;font-size:.98rem;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--dim);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.topright{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.progress{width:150px;height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.progress span{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--lime-2),var(--lime));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+main{flex:1 1 auto;padding:6px 0 26px;outline:none;overflow-y:auto;min-height:0;display:flex;flex-direction:column}
+main:focus,main:focus-visible{outline:none}
+.foot{
+  flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+  padding:12px 2px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line2);
+  color:var(--dim);font-size:.72rem;
+}
+.foot .linky{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.foot .linky:hover{color:var(--lime)}
+
+/* ── tipografía y piezas base ───────────────────────────────── */
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:14px;
+}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,241,105,.14)}
+.kicker .sep{width:16px;height:1px;background:var(--line2)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;margin:0}
+.h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:.94}
+.h2{font-size:clamp(1.55rem,3.1vw,2.35rem);line-height:1.08}
+.h3{font-size:clamp(1.12rem,2vw,1.4rem);line-height:1.25}
+.lead{font-size:clamp(1rem,1.55vw,1.16rem);color:#d8e5d7;max-width:62ch;margin:16px 0 0}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+.small{font-size:.86rem}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.lime{color:var(--lime)}
+.mono{font-variant-numeric:tabular-nums}
+strong{font-weight:650;color:#fff}
+em{font-style:italic;color:#dbe7d8}
+
+.btn{
+  --pad:0 26px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:var(--pad);border-radius:999px;
+  font-family:var(--sans);font-size:1rem;font-weight:650;letter-spacing:.01em;
+  border:1px solid transparent;cursor:pointer;text-decoration:none;
+  transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn,.opt,.duel-card,summary,.guide .jumps button{touch-action:manipulation}
+.btn-primary{
+  background:linear-gradient(180deg,#dcff8f,#b7e35d);
+  color:#111c07;
+  box-shadow:0 16px 34px -18px rgba(200,241,105,.75), inset 0 -2px 0 rgba(0,0,0,.16);
+}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(200,241,105,.85), inset 0 -2px 0 rgba(0,0,0,.16)}
+.btn-primary:active:not(:disabled){transform:translateY(0)}
+.btn-ghost{background:rgba(255,255,255,.035);border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(200,241,105,.35)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:.85rem}
+.btn .ico{font-size:1.05em;line-height:1}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border:1px solid var(--line2);border-radius:var(--r);padding:24px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 11px;border-radius:999px;font-size:.74rem;letter-spacing:.02em;
+  border:1px solid var(--line2);color:var(--muted);background:rgba(255,255,255,.03);
+}
+.chip.solid{border-color:transparent;background:rgba(200,241,105,.14);color:#dffbb0}
+.chip.warn{border-color:rgba(255,196,107,.3);background:rgba(255,196,107,.1);color:#ffd79a}
+.chip.bad{border-color:rgba(255,122,107,.3);background:rgba(255,122,107,.1);color:#ffb1a6}
+.chip.ok{border-color:rgba(94,230,181,.3);background:rgba(94,230,181,.1);color:#a9f4d9}
+
+.rule{height:1px;background:var(--line2);border:0;margin:22px 0}
+
+/* ── pantalla: entrada ──────────────────────────────────────── */
+.screen{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;margin-top:auto;margin-bottom:auto;width:100%}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center;padding:18px 0 8px}
+.hero .title-wrap{max-width:640px}
+.hero .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.hero-note{font-size:.78rem;color:var(--dim);margin-top:14px;max-width:44ch}
+
+.role{
+  position:relative;border-radius:24px;padding:26px;
+  background:linear-gradient(165deg, rgba(200,241,105,.10), rgba(255,255,255,.02) 55%);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.role::after{
+  content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;
+  background:radial-gradient(400px 200px at 100% 0%, rgba(200,241,105,.12), transparent 65%);
+}
+.role .tag{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.role .role-title{font-family:var(--serif);font-size:1.5rem;line-height:1.15;margin:8px 0 10px}
+.role p{font-size:.9rem;color:var(--muted);margin:0}
+.role-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line2)}
+.role-meta div{min-width:0}
+.role-meta b{display:block;font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--lime)}
+.role-meta small{display:block;color:var(--dim);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;margin-top:5px}
+
+/* ── pantalla: diagnóstico ──────────────────────────────────── */
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;align-items:start}
+.loop{display:flex;align-items:stretch;gap:8px;margin:24px 0 0}
+.loop-step{
+  flex:1 1 0;min-width:0;padding:14px 12px;border-radius:16px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.028);
+}
+.loop-step .n{display:block;font-size:.66rem;letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
+.loop-step b{display:block;font-size:.92rem;line-height:1.2}
+.loop-step small{display:block;color:var(--dim);font-size:.72rem;margin-top:4px}
+.loop-step.is-bad{border-color:rgba(255,122,107,.22);background:rgba(255,122,107,.06)}
+.loop-step.is-bad b{color:#ffc9c0}
+.loop-arrow{align-self:center;color:var(--dim);font-size:1.1rem;flex:0 0 auto}
+.loop-return{
+  margin-top:12px;padding:13px 16px;border-radius:14px;
+  border:1px dashed rgba(200,241,105,.4);background:rgba(200,241,105,.05);
+  display:flex;align-items:center;gap:10px;font-size:.84rem;color:#dffbb0;
+}
+.loop-return .arrow{font-size:1.1rem}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.data-card{
+  padding:16px;border-radius:16px;border:1px solid var(--line2);
+  background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  display:flex;flex-direction:column;gap:6px;min-height:0;
+}
+.data-card b{font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
+.data-card span{font-size:.8rem;color:#d6e3d4;line-height:1.4}
+.data-card small{font-size:.68rem;color:var(--dim);line-height:1.35;margin-top:auto}
+.data-card.alt b{color:var(--amber)}
+.data-card.alt2 b{color:var(--sky)}
+
+/* ── pantalla: decisión ─────────────────────────────────────── */
+.dec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.situacion{font-size:1.02rem;color:#d5e2d3;max-width:70ch;margin:14px 0 0}
+.mini-meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 20px;max-width:720px}
+.mm{min-width:0}
+.mm .mm-top{display:flex;justify-content:space-between;gap:8px;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.mm .mm-top b{color:var(--muted);font-variant-numeric:tabular-nums}
+.mm .track{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.mm .fill{height:100%;border-radius:99px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.fill-suelo{background:linear-gradient(90deg,#8cbb4b,var(--lime))}
+.fill-inocuidad{background:linear-gradient(90deg,#4aa8cf,var(--sky))}
+.fill-huella{background:linear-gradient(90deg,#2fae87,var(--mint))}
+.fill-viabilidad{background:linear-gradient(90deg,#d19a41,var(--amber))}
+
+.opts{display:grid;gap:10px;max-width:900px}
+.opt{
+  display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;
+  width:100%;text-align:left;cursor:pointer;
+  padding:15px 18px;border-radius:16px;
+  border:1px solid var(--line2);background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.014));
+  color:var(--ink);font:inherit;font-size:.97rem;line-height:1.45;
+  transition:transform .16s ease, border-color .16s ease, background .16s ease, opacity .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(200,241,105,.45);background:rgba(200,241,105,.055)}
+.opt:disabled{cursor:default}
+.opt .key{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--line2);background:rgba(0,0,0,.25);
+  font-family:var(--serif);font-size:1rem;color:var(--muted);
+  transition:all .16s ease;
+}
+.opt.is-picked{border-color:var(--lime);background:rgba(200,241,105,.085);box-shadow:inset 0 0 0 1px rgba(200,241,105,.35)}
+.opt.is-picked .key{background:var(--lime);color:#111c07;border-color:transparent}
+.opt.is-dim{opacity:.5;filter:saturate(.65)}
+.opt.is-best{border-color:rgba(200,241,105,.55)}
+.opt .best-flag{display:none;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.opt.is-best .best-flag{display:block;margin-top:4px}
+
+.feedback{
+  max-width:900px;margin-top:16px;padding:22px;border-radius:18px;
+  background:linear-gradient(165deg, rgba(200,241,105,.085), rgba(255,255,255,.02));
+  border:1px solid var(--line);
+  animation:rise .4s cubic-bezier(.2,.8,.2,1) both;
+}
+.feedback .fb-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:8px;font-family:var(--sans);font-weight:600}
+.feedback p{font-size:.95rem;color:#e2ece0;max-width:76ch}
+.feedback .cite{font-size:.76rem;color:var(--dim);margin-top:10px;display:flex;gap:7px;align-items:baseline}
+.feedback .cite::before{content:"▸";color:var(--lime)}
+.effects{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.eff{font-size:.72rem;padding:4px 9px;border-radius:8px;font-variant-numeric:tabular-nums;border:1px solid var(--line2);color:var(--muted)}
+.eff.up{color:#b8f0a0;border-color:rgba(184,240,160,.28);background:rgba(184,240,160,.07)}
+.eff.down{color:#ffb1a6;border-color:rgba(255,122,107,.28);background:rgba(255,122,107,.07)}
+.fb-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.hint-keys{font-size:.7rem;color:var(--dim)}
+
+/* ── pantalla: resultados ───────────────────────────────────── */
+.res-top{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+.score-card{
+  padding:24px;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(165deg, rgba(200,241,105,.11), rgba(255,255,255,.02) 60%);
+  box-shadow:var(--shadow);
+}
+.score-card .lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.score-card .big{font-family:var(--serif);font-size:4rem;line-height:.95;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.score-card .badge-name{font-size:1rem;font-weight:650;color:#fff;margin-bottom:12px}
+.score-card p{font-size:.8rem;color:var(--muted)}
+.big-meters{display:grid;gap:14px}
+.bm .bm-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.bm .bm-top b{font-size:.92rem;font-weight:600}
+.bm .bm-top span{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bm .track{height:10px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+.bm .fill{height:100%;border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bm small{display:block;font-size:.72rem;color:var(--dim);margin-top:5px}
+
+.compare{margin-top:30px}
+.cmp-row{
+  display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;
+  padding:12px 0;border-bottom:1px solid var(--line2);font-size:.88rem;
+}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row .st{font-size:.95rem;line-height:1.4}
+.cmp-row.hit .st{color:var(--lime)}
+.cmp-row.miss .st{color:var(--red)}
+.cmp-row b{font-weight:600}
+.cmp-row small{display:block;color:var(--dim);font-size:.74rem;margin-top:2px}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.tk{padding:18px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.tk .num{font-family:var(--serif);color:var(--lime);font-size:.9rem;letter-spacing:.1em;display:block;margin-bottom:8px}
+.tk p{font-size:.84rem;color:#d9e6d7;margin:0}
+
+/* ── pantalla: duelo ────────────────────────────────────────── */
+.duel-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.duel-card{
+  position:relative;padding:26px;border-radius:22px;
+  border:1px solid var(--line2);background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
+  cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  text-align:left;color:inherit;font:inherit;
+}
+.duel-card:hover{transform:translateY(-3px);border-color:rgba(200,241,105,.4)}
+.duel-card.selected{border-color:var(--lime);box-shadow:0 0 0 1px rgba(200,241,105,.5), 0 24px 50px -28px rgba(200,241,105,.5);background:linear-gradient(180deg, rgba(200,241,105,.1), rgba(255,255,255,.015))}
+.duel-card .dc-letter{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line2);background:rgba(0,0,0,.28);
+  font-family:var(--serif);margin-bottom:14px;color:var(--muted);
+}
+.duel-card.selected .dc-letter{background:var(--lime);color:#111c07;border-color:transparent}
+.duel-card h3{font-size:1.16rem;margin-bottom:4px;line-height:1.25}
+.duel-card .dc-meta{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.duel-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.duel-card li{font-size:.845rem;color:#d5e2d3;padding-left:15px;position:relative;line-height:1.45}
+.duel-card li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:rgba(200,241,105,.6)}
+.duel-card .stamp{
+  position:absolute;top:16px;right:16px;transform:rotate(9deg) scale(.6);
+  padding:5px 10px;border-radius:8px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s ease, transform .5s cubic-bezier(.2,1.4,.4,1);
+}
+.duel-card.revealed .stamp{opacity:1;transform:rotate(9deg) scale(1)}
+.stamp.is-ai{border:2px solid rgba(255,122,107,.75);color:#ffb1a6;background:rgba(255,122,107,.1)}
+.stamp.is-human{border:2px solid rgba(200,241,105,.75);color:#dffbb0;background:rgba(200,241,105,.1)}
+.duel-card.revealed{cursor:default}
+.duel-card.revealed:hover{transform:none}
+.duel-card .picked-tag{display:none;margin-top:14px;font-size:.72rem;color:var(--lime);letter-spacing:.06em;text-transform:uppercase}
+.duel-card.selected .picked-tag{display:block}
+.dc-vote{margin-top:16px;width:100%}
+
+.vote-bar{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  margin-top:20px;padding:16px 20px;border-radius:16px;
+  border:1px solid var(--line2);background:rgba(0,0,0,.22);
+}
+.tally{margin-top:26px;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(165deg, rgba(200,241,105,.08), rgba(255,255,255,.015))}
+.tally .t-num{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
+.tally .t-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:14px 0 8px}
+.tally .t-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--lime-2),var(--lime));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.audit{margin-top:26px}
+.audit > h3{margin-bottom:6px}
+.audit details{
+  border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.025);
+  margin-top:10px;overflow:hidden;
+}
+.audit summary{
+  cursor:pointer;padding:16px 18px;font-size:.9rem;font-weight:600;list-style:none;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.audit summary::-webkit-details-marker{display:none}
+.audit summary::after{content:"+";color:var(--lime);font-size:1.2rem;line-height:1;font-weight:400}
+.audit details[open] summary::after{content:"–"}
+.audit .claims{padding:0 18px 16px;display:grid;gap:12px}
+.claim{padding:14px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.2)}
+.claim .c-tag{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:3px 7px;border-radius:6px;margin-bottom:8px}
+.c-tag.ok{background:rgba(94,230,181,.12);color:#a9f4d9;border:1px solid rgba(94,230,181,.28)}
+.c-tag.warn{background:rgba(255,196,107,.12);color:#ffd79a;border:1px solid rgba(255,196,107,.28)}
+.c-tag.bad{background:rgba(255,122,107,.12);color:#ffb1a6;border:1px solid rgba(255,122,107,.28)}
+.c-tag.gap{background:rgba(192,168,255,.12);color:#d8ccff;border:1px solid rgba(192,168,255,.28)}
+.claim p{font-size:.86rem;color:#d5e2d3;margin:0}
+.claim .src{font-size:.72rem;color:var(--dim);margin-top:7px}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.mth{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.mth b{display:block;font-family:var(--serif);color:var(--lime);font-size:.85rem;margin-bottom:5px}
+.mth p{font-size:.78rem;color:var(--muted);margin:0}
+.reveal-note{
+  margin-top:18px;padding:18px 20px;border-radius:16px;
+  border-left:3px solid var(--lime);background:rgba(200,241,105,.06);font-size:.9rem;
+}
+
+/* ── pantalla: cierre ───────────────────────────────────────── */
+.close-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start;margin-top:8px}
+.leave{display:grid;gap:12px;margin-top:20px}
+.leave .it{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.leave .it .b{width:26px;height:26px;border-radius:8px;background:rgba(200,241,105,.15);color:var(--lime);display:grid;place-items:center;font-size:.75rem;font-family:var(--serif)}
+.leave .it p{font-size:.9rem;margin:0;color:#dbe7d9}
+.qr-box{padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center}
+.qr-box img{width:100%;max-width:190px;height:auto;border-radius:12px;background:#fff;padding:8px;margin:0 auto 14px;display:block}
+.qr-box .qr-ph{
+  width:100%;max-width:190px;aspect-ratio:1;margin:0 auto 14px;border-radius:12px;
+  border:1px dashed rgba(200,241,105,.35);display:grid;place-items:center;color:var(--dim);font-size:.72rem;
+  padding:14px;text-align:center;background:rgba(200,241,105,.04);
+}
+.fair-data{margin-top:34px;padding:22px;border-radius:20px;border:1px solid var(--line2);background:rgba(0,0,0,.2)}
+.fd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 18px}
+.fd-grid b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
+.fd-grid small{display:block;color:var(--dim);font-size:.7rem;margin-top:6px;line-height:1.3}
+.refs{columns:2;column-gap:28px;font-size:.76rem;color:var(--muted);margin-top:20px}
+.refs p{break-inside:avoid;margin:0 0 9px}
+.refs em{color:#dfe9dc}
+
+/* ── panel del guion ────────────────────────────────────────── */
+.guide{
+  position:fixed;top:0;right:0;height:100dvh;width:min(430px,92vw);z-index:40;
+  background:linear-gradient(180deg,#101c16,#0b120e);
+  border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s;
+  visibility:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:-30px 0 80px -30px rgba(0,0,0,.9);
+}
+.guide.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear 0s}
+.guide-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line2);flex:0 0 auto}
+.guide-body{overflow-y:auto;padding:18px;flex:1 1 auto}
+.guide h4{margin:0;font-family:var(--serif);font-size:1.05rem;font-weight:600}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(200,241,105,.06);margin-bottom:18px}
+.timer .t{font-family:var(--serif);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer.low .t{color:var(--red)}
+.guide .steps{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.guide .steps li{display:grid;grid-template-columns:44px 1fr;gap:10px;font-size:.8rem;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.guide .steps .tm{color:var(--lime);font-variant-numeric:tabular-nums;font-size:.72rem;letter-spacing:.02em;padding-top:2px}
+.guide .steps b{display:block;font-size:.83rem;color:#e8f0e4;font-weight:600}
+.guide .steps span.txt{color:var(--dim);font-size:.76rem;line-height:1.4}
+.guide .jumps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.guide .jumps button{
+  font:inherit;font-size:.72rem;padding:6px 10px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);
+}
+.guide .jumps button:hover{border-color:rgba(200,241,105,.4);color:#fff}
+.guide .note{font-size:.74rem;color:var(--dim);line-height:1.5;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.scrim{position:fixed;inset:0;background:rgba(5,9,7,.6);backdrop-filter:blur(2px);z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+.screen h1:focus,.screen h2:focus{outline:none}
+
+/* salto al contenido: solo visible con teclado */
+.saltar{
+  position:absolute;left:12px;top:-60px;z-index:60;
+  padding:12px 18px;border-radius:12px;background:var(--lime);color:#111c07;
+  font-weight:700;font-size:.9rem;text-decoration:none;
+  transition:top .2s ease;
+}
+.saltar:focus{top:12px}
+html.big .saltar{font-size:1rem}
+
+/* ── responsive ─────────────────────────────────────────────── */
+@media (max-width:900px){
+  .hero,.split,.res-top,.close-grid{grid-template-columns:1fr;gap:24px}
+  .hero{padding-top:6px}
+  main{overflow:visible}
+  .data-grid{grid-template-columns:1fr 1fr}
+  .takeaways{grid-template-columns:1fr}
+  .duel-grid{grid-template-columns:1fr}
+  .method{grid-template-columns:1fr 1fr}
+  .progress{width:80px}
+  .refs{columns:1}
+  .fd-grid{grid-template-columns:1fr 1fr}
+  .role-meta{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .shell{padding:0 15px}
+  .brand small{display:none}
+  .btn{width:100%}
+  .btn-sm{width:auto}
+  .hero-actions{gap:10px}
+  .data-grid{grid-template-columns:1fr}
+  .loop{flex-direction:column}
+  .loop-arrow{transform:rotate(90deg);text-align:center}
+  .mini-meters{grid-template-columns:1fr 1fr}
+  .topright .progress{display:none}
+  .duel-card{padding:20px}
+  .duel-card li{font-size:.9rem}
+  .duel-card h3{font-size:1.08rem}
+  .dc-vote{width:100%}
+  .opt{font-size:1rem;padding:16px}
+  .audit summary{flex-wrap:wrap}
+  .vote-bar .btn{width:100%}
+  .foot{font-size:.68rem}
+  .res-top{gap:18px}
+  .lead{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#stage">Saltar al contenido de la actividad</a>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c8f169" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 15c0-6 4-10 13-10 0 8-5 11-10 11"/>
+          <path d="M5 19c2-3 4-5 7-6.5"/>
+        </svg>
+      </span>
+      <div>
+        <b>Del Plato al Suelo</b>
+        <small>Simulador de decisiones · AGROLAB 2035</small>
+      </div>
+    </div>
+    <div class="topright">
+      <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
+      <button class="btn btn-ghost btn-sm" id="btnGuide" type="button">Guion</button>
+    </div>
+  </header>
+
+  <main id="stage" tabindex="-1" aria-label="Actividad: Del Plato al Suelo 2035">
+    <noscript><p>Esta actividad necesita JavaScript activado.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <span>Universidad de Costa Rica · SR-0077 Seminario de Realidad Nacional II</span>
+    <span>Basado en 22 referencias científicas · <button class="linky" data-jump="refs" type="button">Referencias y créditos</button></span>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-hidden="true">
+  <div class="guide-head">
+    <h4 id="guideTitle" tabindex="-1">Guion del estand</h4>
+    <button class="btn btn-ghost btn-sm" id="btnCloseGuide" type="button">Cerrar</button>
+  </div>
+  <div class="guide-body">
+    <div class="timer" id="timer">
+      <div>
+        <div class="t" id="timerText" role="timer" aria-label="Tiempo de la estación">15:00</div>
+        <div class="small dim">Tiempo de la estación</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <button class="btn btn-ghost btn-sm" id="btnTimer" type="button">Iniciar</button>
+        <button class="btn btn-ghost btn-sm" id="btnTimerReset" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li><span class="tm">0:00</span><div><b>Encuadre</b><span class="txt">“En este campus se sirven cientos de platos al día. Lo que sobra se entierra; el suelo se compacta. Ustedes tienen 12 minutos para cerrar ese ciclo.”</span></div></li>
+      <li><span class="tm">1:30</span><div><b>Diagnóstico</b><span class="txt">Lean las cuatro cifras en voz alta. Pregunten: ¿cuál les sorprende más?</span></div></li>
+      <li><span class="tm">3:00</span><div><b>Cinco decisiones</b><span class="txt">Un visitante elige y explica por qué. Antes de continuar pregunten al resto: ¿alguien habría elegido otra?</span></div></li>
+      <li><span class="tm">8:00</span><div><b>Resultado</b><span class="txt">Lean la insignia y comparen con el protocolo de referencia. Pregunten qué cambiarían.</span></div></li>
+      <li><span class="tm">8:30</span><div><b>Humano vs. IA</b><span class="txt">Lean las dos tarjetas en voz alta, pidan votos a mano alzada y voten en pantalla. No revelen todavía.</span></div></li>
+      <li><span class="tm">11:00</span><div><b>Auditoría</b><span class="txt">Abran dos o tres afirmaciones. Dejen que el público descubra el dato inventado.</span></div></li>
+      <li><span class="tm">13:00</span><div><b>Cierre</b><span class="txt">Pregunta final: “¿Qué mirarías distinto mañana en el comedor?” Compartan el enlace o el QR.</span></div></li>
+    </ol>
+
+    <div class="jumps" aria-label="Saltos rápidos">
+      <button type="button" data-goto="diag">Diagnóstico</button>
+      <button type="button" data-goto="dec0">Decisiones</button>
+      <button type="button" data-goto="res">Resultado</button>
+      <button type="button" data-goto="duel">Humano vs. IA</button>
+      <button type="button" data-goto="close">Cierre</button>
+      <button type="button" data-goto="refs">Referencias</button>
+    </div>
+
+    <div style="display:grid;gap:8px;margin-bottom:16px">
+      <button class="btn btn-ghost btn-sm" id="btnBig" type="button" style="justify-content:flex-start">Texto grande (T)</button>
+      <button class="btn btn-ghost btn-sm" id="btnNew" type="button" style="justify-content:flex-start">Nueva partida</button>
+      <button class="btn btn-ghost btn-sm" id="btnCsv" type="button" style="justify-content:flex-start">Descargar datos de la feria (.csv)</button>
+      <button class="btn btn-ghost btn-sm" id="btnWipe" type="button" style="justify-content:flex-start">Borrar datos de prueba</button>
+    </div>
+
+    <p class="note"><strong>Teclas:</strong> <span class="mono">1</span> <span class="mono">2</span> <span class="mono">3</span> eligen opción · <span class="mono">Enter</span> avanza · <span class="mono">G</span> abre este panel · <span class="mono">T</span> cambia el tamaño del texto. Los votos se guardan solo en este dispositivo.</p>
+  </div>
+</aside>
+
+<div id="sr-status" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   Del Plato al Suelo 2035
+   Simulación de decisiones + auditoría Humano vs. IA
+   Un solo archivo, sin dependencias, funciona sin conexión.
+
+   PARA EDITAR: el contenido de la simulación está en CFG, METERS,
+   DATOS, DECISIONES, DUELO y REFS. El guion del estand está en el
+   HTML del panel lateral (<aside class="guide">). No hace falta
+   tocar la lógica.
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  /* ── 1. Configuración editable ────────────────────────────── */
+  var CFG = {
+    nombre: "Del Plato al Suelo",
+    feria: "Feria AGROLAB 2035",
+    curso: "SR-0077 Seminario de Realidad Nacional II",
+    escuela: "Escuela de Tecnología de Alimentos · Universidad de Costa Rica",
+    // Pega aquí el enlace de acceso compartido del cuaderno de NotebookLM
+    notebook: "https://notebook.google.com/notebook/38104509-912e-46d2-b281-45e2d09f2ea8?pli=1",
+    // Si pones un archivo qr.png junto a este index.html, se muestra solo.
+    qr: "qr.png",
+    duracion: 15 * 60, // segundos del cronómetro
+    clave: "agrolab2035.v1"
+  };
+
+  /* ── 2. Indicadores ───────────────────────────────────────── */
+  var METERS = [
+    { id: "suelo",      label: "Salud del suelo",          color: "suelo" },
+    { id: "inocuidad",  label: "Inocuidad",                color: "inocuidad" },
+    { id: "huella",     label: "Balance climático",        color: "huella" },
+    { id: "viabilidad", label: "Viabilidad institucional", color: "viabilidad" }
+  ];
+  var INICIAL = { suelo: 34, inocuidad: 46, huella: 38, viabilidad: 52 };
+
+  /* ── 3. Diagnóstico ───────────────────────────────────────── */
+  var DATOS = [
+    { v: "44–52 %", t: "de los residuos sólidos del país son biodegradables.", f: "Campos y Soto (2014), en Chaves-Arias et al. (2019)", c: "" },
+    { v: "52 %", t: "bajó la generación diaria de alimentos en servicios de la UCR tras la pandemia; las sobras de plato siguen siendo el reto.", f: "Hidalgo-Víquez et al. (2026)", c: "alt" },
+    { v: "77 770", t: "partículas de plástico por hectárea al año pueden llegar al suelo a través del compost.", f: "Braun et al. (2021)", c: "alt2" },
+    { v: "53 °C", t: "pH ≈ 7 y 81 % de eficiencia: el compostaje de restaurante institucional ya funciona en Costa Rica (TEC).", f: "Chaves-Arias et al. (2019)", c: "" }
+  ];
+
+  /* ── 4. Las cinco decisiones ───────────────────────────────── */
+  var DECISIONES = [
+    {
+      titulo: "Separación en origen",
+      pregunta: "¿Dónde se decide la calidad del compost?",
+      situacion: "El comedor sirve cientos de platos al día. Las sobras se descartan junto con cubiertos, servilletas y empaques. La pureza de la materia prima se define en el balde, no en la compostera.",
+      opciones: [
+        {
+          k: "A", txt: "Un solo recipiente y separación manual al final del proceso.",
+          d: { suelo: 2, inocuidad: -12, huella: 2, viabilidad: 8 },
+          fb: "Tamizar al final recupera parte del material, pero los plásticos ya se fragmentaron y quedan en el producto. En suelos enmendados se han estimado más de 77 770 partículas de plástico por hectárea al año: lo que entra triturado no sale.",
+          cit: "Braun et al. (2021), Science of the Total Environment"
+        },
+        {
+          k: "B", txt: "Estaciones de tres fracciones, señalización y educación continua.",
+          d: { suelo: 8, inocuidad: 16, huella: 4, viabilidad: 2 },
+          fb: "La experiencia de Bobcat Blend muestra que el programa solo es viable con educación continua y señalización en las estaciones de descarte. Separar en origen es el punto de control más barato y el más determinante para la inocuidad del compost.",
+          cit: "Sanders et al. (2011); Braun et al. (2021)",
+          best: true
+        },
+        {
+          k: "C", txt: "Carteles en el comedor y confianza en la buena voluntad.",
+          d: { suelo: 2, inocuidad: -6, huella: 0, viabilidad: 6 },
+          fb: "Sin infraestructura ni supervisión, la separación se degrada rápido. El comportamiento individual es la variable crítica: la mayor parte del desperdicio institucional son sobras de plato servido, justamente las que más contaminan la fracción orgánica.",
+          cit: "Brenes-Peralta et al. (2021); Sanders et al. (2011)"
+        }
+      ]
+    },
+    {
+      titulo: "La receta: carbono y nitrógeno",
+      pregunta: "La pila huele mal. ¿Qué se corrige?",
+      situacion: "Los restos del comedor son húmedos y muy nitrogenados (C/N cercano a 12). Sin ajuste, la pila se compacta, se vuelve anaerobia y libera amoníaco y óxido nitroso.",
+      opciones: [
+        {
+          k: "A", txt: "Compostar solo restos de comida: el proceso se regula solo.",
+          d: { suelo: -6, inocuidad: -10, huella: -14, viabilidad: 6 },
+          fb: "Sin estructura, el oxígeno no penetra: aparecen zonas anaerobias, olores y pérdida de nitrógeno como NH₃. La humedad alta y el nitrógeno lábil del desperdicio de cocina son el problema central documentado para este residuo.",
+          cit: "Cerda et al. (2018), Bioresource Technology"
+        },
+        {
+          k: "B", txt: "Mezclar con poda triturada del campus hasta C/N ≈ 25–30 y 50–60 % de humedad.",
+          d: { suelo: 14, inocuidad: 6, huella: 16, viabilidad: 4 },
+          fb: "El co-sustrato lignocelulósico es una condición estequiométrica, no un extra. Con poda y volteos, el ensayo del TEC alcanzó 53 °C, pH cercano a 7 y 81 % de eficiencia. El campus produce ese material en su propio mantenimiento.",
+          cit: "Chaves-Arias et al. (2019); Castro-Hernández et al. (2023)",
+          best: true
+        },
+        {
+          k: "C", txt: "Añadir cal y un neutralizador de olores.",
+          d: { suelo: -4, inocuidad: -8, huella: -8, viabilidad: 4 },
+          fb: "Enmascara el síntoma. Subir el pH con cal aumenta la volatilización del amoníaco y acelera la pérdida del nitrógeno que se quería recuperar. El desbalance de C/N sigue intacto.",
+          cit: "Cerda et al. (2018); Castro-Hernández et al. (2023)"
+        }
+      ]
+    },
+    {
+      titulo: "Dosis y frecuencia",
+      pregunta: "¿Cuánto compost y cada cuánto?",
+      situacion: "Hay 1,2 hectáreas de áreas verdes compactadas por el tránsito y seis toneladas de compost maduro al año. La pregunta no es si aplicar, sino cuánto y cómo.",
+      opciones: [
+        {
+          k: "A", txt: "Una sola aplicación gruesa de 10 cm para “despegar” el suelo.",
+          d: { suelo: 8, inocuidad: -14, huella: -4, viabilidad: -6 },
+          fb: "Las dosis altas concentran sales y nitratos antes de que el suelo pueda procesarlos. No hay evidencia que respalde una capa de 10 cm; el riesgo de salinización y de escorrentía es real en suelos ya compactados.",
+          cit: "O’Connor et al. (2021); Sayara et al. (2020)"
+        },
+        {
+          k: "B", txt: "Aplicaciones anuales moderadas, incorporadas al perfil, con monitoreo.",
+          d: { suelo: 16, inocuidad: 4, huella: 6, viabilidad: 6 },
+          fb: "La incorporación —no la cobertura superficial— es lo que reduce la densidad aparente y mejora la infiltración. Los efectos se acumulan con aplicaciones repetidas, y el monitoreo permite corregir la dosis con datos propios.",
+          cit: "Kranz et al. (2020); Bonanomi et al. (2020)",
+          best: true
+        },
+        {
+          k: "C", txt: "Riego semanal con “té de compost” sobre el césped.",
+          d: { suelo: 2, inocuidad: 2, huella: 0, viabilidad: -8 },
+          fb: "Aporta microorganismos y algo de nutrientes, pero no modifica la estructura del suelo. Sin incorporación de materia orgánica, la compactación y la baja infiltración permanecen.",
+          cit: "Kranz et al. (2020); Malone et al. (2023)"
+        }
+      ]
+    },
+    {
+      titulo: "Control de calidad",
+      pregunta: "El compost “se ve listo”. ¿Se aplica?",
+      situacion: "Lleva ocho semanas en la pila. Está oscuro y huele a tierra. El presupuesto alcanza para un análisis de laboratorio o para comprar herramientas.",
+      opciones: [
+        {
+          k: "A", txt: "Aplicar de inmediato: el color y el olor son suficientes.",
+          d: { suelo: 2, inocuidad: -22, huella: 0, viabilidad: 8 },
+          fb: "El aspecto no detecta salinidad, fitotoxicidad ni patógenos. Las enmiendas orgánicas pueden actuar como reservorios de metales, patógenos entéricos y genes de resistencia antimicrobiana; la caracterización previa es la única barrera.",
+          cit: "Urra et al. (2019), Agronomy"
+        },
+        {
+          k: "B", txt: "Analizar CE, pH, madurez con bioensayo, metales e impurezas plásticas.",
+          d: { suelo: 4, inocuidad: 18, huella: 2, viabilidad: -8 },
+          fb: "Costa Rica no tiene umbrales vinculantes para compost de alimentos cocinados, así que se adoptan referencias internacionales. Un bioensayo de germinación detecta fitotoxicidad que ningún análisis químico aislado revela. Sin datos, la decisión es una apuesta.",
+          cit: "Urra et al. (2019); O’Connor et al. (2021); Lehmann et al. (2020)",
+          best: true
+        },
+        {
+          k: "C", txt: "Dejar el compost un año completo “por seguridad”, sin analizarlo.",
+          d: { suelo: 0, inocuidad: 6, huella: -2, viabilidad: -10 },
+          fb: "El tiempo no garantiza madurez ni inocuidad: una pila mal aireada sigue inmadura un año después. Además retrasa el cierre del ciclo sin generar información. La salud del suelo se verifica con indicadores medidos, no con plazos de espera.",
+          cit: "Lehmann et al. (2020), Nature Reviews Earth & Environment"
+        }
+      ]
+    },
+    {
+      titulo: "Prevenir antes de valorizar",
+      pregunta: "El programa funciona. Aparece la tentación.",
+      situacion: "“Si todo sobrante se convierte en compost, podemos servir porciones más grandes y nadie se queja.” La propuesta llega a la comisión.",
+      opciones: [
+        {
+          k: "A", txt: "Aceptar: todo lo que sobre se convierte en abono.",
+          d: { suelo: -4, inocuidad: 0, huella: -16, viabilidad: 6 },
+          fb: "Es la “licencia moral” del reciclaje: valorizar no autoriza a desperdiciar. La jerarquía legal de residuos pone la prevención por encima de la valorización, y cada kilo de comida desperdiciado arrastra agua, suelo, energía y trabajo.",
+          cit: "Ley N.° 8839 (2010); Brenes-Peralta et al. (2021)"
+        },
+        {
+          k: "B", txt: "Reducir primero el desperdicio en el plato; compostar solo lo inevitable.",
+          d: { suelo: 2, inocuidad: 2, huella: 18, viabilidad: 8 },
+          fb: "Es la única ruta que cierra el ciclo sin ampliarlo. La reducción del desperdicio en los servicios de alimentación de la UCR ya mostró que es posible bajar la generación; el compostaje debe ser el último eslabón, no la coartada.",
+          cit: "Brenes-Peralta et al. (2021); Hidalgo-Víquez et al. (2026); Nordahl et al. (2020)",
+          best: true
+        },
+        {
+          k: "C", txt: "Vender el compost para financiar el programa y ampliar porciones.",
+          d: { suelo: 0, inocuidad: 0, huella: -4, viabilidad: 10 },
+          fb: "El compost tiene bajo valor por tonelada frente al costo del alimento perdido y al de separarlo. Financiar el programa con su venta crea un incentivo perverso: mientras más se desperdicia, más abono hay que vender.",
+          cit: "Sanders et al. (2011); Nordahl et al. (2020)"
+        }
+      ]
+    }
+  ];
+
+  /* ── 5. Reto Humano vs. IA ────────────────────────────────── */
+  var DUELO = {
+    ia: {
+      titulo: "Protocolo de compostaje para campus universitario",
+      meta: "Recomendación · 2026",
+      puntos: [
+        "Aplicar una capa de 5 cm de compost de restos de comedor cada mes en todas las áreas verdes del campus.",
+        "El compost de alimentos es un producto natural y seguro: no requiere análisis de laboratorio previos.",
+        "Estudios de la Universidad de Costa Rica demuestran que el compost aumenta la retención de agua del suelo en un 40 %.",
+        "Triturar y voltear es suficiente; no se necesita material estructurante.",
+        "Con este programa, el problema del desperdicio de alimentos del comedor queda resuelto."
+      ],
+      claims: [
+        { tag: "bad", t: "Dosis sin respaldo", p: "“5 cm cada mes” no aparece en ningún estudio citado. Las dosis altas y frecuentes concentran sales y nitratos: el riesgo documentado es salinización y fitotoxicidad, justo en suelos compactados.", s: "O’Connor et al. (2021); Sayara et al. (2020)" },
+        { tag: "bad", t: "Omisión crítica", p: "“Natural” no significa inocuo. Los residuos de alimentos pueden portar metales pesados, patógenos entéricos y genes de resistencia antimicrobiana. La caracterización previa es la barrera mínima.", s: "Urra et al. (2019)" },
+        { tag: "bad", t: "Alucinación", p: "No existe ese dato. La cifra real reportada es un aumento de 14–19 % en retención de agua, y proviene de un estudio en Mwanza, Tanzania, no de la UCR. La IA inventó el número y la atribución.", s: "Esmail y Oelbermann (2022)" },
+        { tag: "bad", t: "Error técnico", p: "Sin co-sustrato lignocelulósico la pila pierde aireación y nitrógeno. El ensayo del TEC necesitó poda triturada y volteos para sostener la fase termófila.", s: "Cerda et al. (2018); Chaves-Arias et al. (2019)" },
+        { tag: "bad", t: "Error conceptual", p: "Confunde valorización con prevención. La jerarquía de residuos prioriza no generar el residuo; compostar no resuelve el desperdicio, lo hace menos visible.", s: "Ley N.° 8839 (2010); Brenes-Peralta et al. (2021)" }
+      ]
+    },
+    humano: {
+      titulo: "Protocolo condicionado, con umbrales y monitoreo",
+      meta: "Recomendación · Comisión Campus Circular",
+      puntos: [
+        "Co-compostar restos del comedor con poda triturada del campus hasta una relación C/N cercana a 25–30 y 50–60 % de humedad.",
+        "Verificar madurez y salinidad (conductividad eléctrica), metales e impurezas plásticas antes de aplicar. Costa Rica no tiene umbrales vinculantes: se usan referencias internacionales.",
+        "Aplicar en dosis moderadas e incorporadas, con monitoreo anual. La evidencia es de corto plazo y no define una dosis óptima.",
+        "Reducir primero el desperdicio en el plato y compostar solo la fracción inevitable.",
+        "Separar en origen con educación continua: la calidad del suelo depende de lo que cada persona deja en el balde."
+      ],
+      claims: [
+        { tag: "ok", t: "Verificado", p: "La relación C/N y la humedad son condiciones estequiométricas del proceso; sin estructura la pila se vuelve anaerobia. El campus genera el estructurante en su mantenimiento.", s: "Castro-Hernández et al. (2023); Cerda et al. (2018); Chaves-Arias et al. (2019)" },
+        { tag: "gap", t: "Verificado + vacío reconocido", p: "La necesidad de caracterizar está documentada. Lo que no existe es la norma nacional: el equipo lo declara en lugar de inventar un umbral.", s: "Urra et al. (2019); Lehmann et al. (2020)" },
+        { tag: "warn", t: "Verificado con incertidumbre", p: "La incorporación y la repetición mejoran el suelo, pero la evidencia es mayoritariamente de corto plazo. El equipo admite que no hay dosis óptima definida.", s: "Kranz et al. (2020); Malone et al. (2023); Bonanomi et al. (2020)" },
+        { tag: "ok", t: "Verificado", p: "La jerarquía legal pone la prevención antes de la valorización, y las sobras de plato son la mayor fracción del desperdicio institucional.", s: "Ley N.° 8839 (2010); Brenes-Peralta et al. (2021); Hidalgo-Víquez et al. (2026)" },
+        { tag: "ok", t: "Verificado", p: "La educación y la señalización en las estaciones de descarte son condición de viabilidad; los plásticos que entran se fragmentan y persisten en el suelo.", s: "Sanders et al. (2011); Braun et al. (2021)" }
+      ]
+    },
+    metodo: [
+      { b: "01 · Fuente", p: "¿De dónde sale el dato? Autor, año y revista. Si no se puede abrir, no cuenta." },
+      { b: "02 · Texto", p: "¿La fuente dice exactamente eso? Leer el artículo, no el resumen ni la cita de segunda mano." },
+      { b: "03 · Silencios", p: "¿Qué no está diciendo? Dosis, contexto, límites del estudio, conflictos de interés." },
+      { b: "04 · Contexto", p: "¿Funciona en nuestro campus? Contrastar con el suelo, el comedor y el presupuesto reales." }
+    ]
+  };
+
+  /* ── 6. Referencias (pantalla final) ──────────────────────── */
+  var REFS = [
+    "Bonanomi, G. et al. (2020). Repeated applications of organic amendments promote beneficial microbiota. <em>Applied Soil Ecology</em>, 156, 103714.",
+    "Braun, M. et al. (2021). Plastic in compost: prevalence and potential input into agricultural and horticultural soils. <em>Science of the Total Environment</em>, 760, 143335.",
+    "Brenes-Peralta, L. P. et al. (2021). Food loss and waste in food services from educational institutions in Costa Rica. <em>Tecnología en Marcha</em>, 34(2), 187–196.",
+    "Castro-Hernández, F., Navarro-Flores, J. R. y Castro-Barquero, L. (2023). Adición de inóculos microbianos y condiciones optimizadas en un compost comercial. <em>Agronomía Costarricense</em>, 47(2), 23–46.",
+    "Cerda, A. et al. (2018). Composting of food wastes: status and challenges. <em>Bioresource Technology</em>, 248, 57–67.",
+    "Chaves-Arias, R. et al. (2019). Compostaje de residuos sólidos biodegradables del restaurante institucional del TEC. <em>Tecnología en Marcha</em>, 32(1).",
+    "Chen, L. et al. (2024). Effect of organic material addition on active soil organic carbon and microbial diversity: a meta-analysis. <em>Soil and Tillage Research</em>, 106128.",
+    "Esmail, S. y Oelbermann, M. (2022). Investigating farmer perspectives and compost application for soil management in urban agriculture in Mwanza, Tanzania. <em>Frontiers in Soil Science</em>, 2, 905664.",
+    "Hidalgo-Víquez, C. y Peña-Vásquez, M. (2021). Cuantificación del desperdicio de alimentos en servicios de alimentación de la UCR. <em>Perspectivas en Nutrición Humana</em>, 23(2).",
+    "Hidalgo-Víquez, C. et al. (2026). Análisis comparativo de desperdicio de alimentos en servicios de alimentación de la UCR. <em>Población y Salud en Mesoamérica</em>, 24(1).",
+    "Kranz, C. N. et al. (2020). The effects of compost incorporation on soil physical properties in urban soils: a concise review. <em>Journal of Environmental Management</em>, 261, 110209.",
+    "Lehmann, J. et al. (2020). The concept and future prospects of soil health. <em>Nature Reviews Earth &amp; Environment</em>, 1, 544–553.",
+    "Ley N.° 8839 (2010). Ley para la Gestión Integral de Residuos. Costa Rica.",
+    "Luo, G. et al. (2018). Organic amendments increase crop yields by improving microbe-mediated soil functioning: a meta-analysis. <em>Soil Biology and Biochemistry</em>, 124, 105–115.",
+    "Malone, Z., Berhe, A. A. y Ryals, R. (2023). Impacts of organic matter amendments on urban soil carbon and soil quality: a meta-analysis. <em>Journal of Cleaner Production</em>, 138148.",
+    "Nordahl, S. L. et al. (2020). Life-cycle greenhouse gas emissions and human health trade-offs of organic waste management strategies. <em>Environmental Science &amp; Technology</em>, 54(15), 9200–9209.",
+    "O’Connor, J. et al. (2021). A review on the valorisation of food waste as a nutrient source and soil amendment. <em>Environmental Pollution</em>, 272, 115985.",
+    "Sanders, J., Waliczek, T. M. y Gandonou, J.-M. (2011). An economic analysis of a university educational cafeteria composting program: Bobcat Blend. <em>HortTechnology</em>, 21(5), 639.",
+    "Sayara, T. et al. (2020). Recycling of organic wastes through composting: process performance and compost application in agriculture. <em>Agronomy</em>, 10(11), 1838.",
+    "Shu, X. et al. (2022). Organic amendments enhance soil microbial diversity, microbial functionality and crop yields: a meta-analysis. <em>Science of the Total Environment</em>, 154627.",
+    "Terrile, R. et al. (2024). Urban food waste for soil amendment? Characterisation of waste-based compost in Rosario, Argentina. <em>Frontiers in Sustainable Food Systems</em>, 8, 1338451.",
+    "Urra, J., Alkorta, I. y Garbisu, C. (2019). Potential benefits and risks for soil health derived from the use of organic amendments in agriculture. <em>Agronomy</em>, 9(9), 542.",
+    "Waliczek, T. M., McFarland, A. L. y Holmes, M. L. (2016). The relationship between a campus composting program and environmental attitudes. <em>HortTechnology</em>, 26(5), 592."
+  ];
+
+  /* ══════════════════════════════════════════════════════════
+     7. Estado
+     ══════════════════════════════════════════════════════════ */
+  var S = {
+    view: "intro",
+    i: 0,
+    picked: [null, null, null, null, null],
+    opts: null,
+    met: null,
+    order: null,
+    selected: null,
+    revealed: false,
+    t0: Date.now(),
+    saved: false,
+    dur: 0
+  };
+
+  /* Mezcla el orden de las opciones en cada partida: la respuesta de
+     referencia no puede quedar siempre en la misma letra. */
+  function mezclar(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function construirOpciones() {
+    var L = ["A", "B", "C", "D"];
+    return DECISIONES.map(function (d) {
+      var base = d.opciones.map(function (o, idx) { return { o: o, oi: idx }; });
+      return mezclar(base).map(function (x, idx) { return { k: L[idx], o: x.o, oi: x.oi }; });
+    });
+  }
+
+  function nuevoEstado() {
+    S.view = "intro"; S.i = 0;
+    S.picked = [null, null, null, null, null];
+    S.opts = construirOpciones();
+    S.met = { suelo: INICIAL.suelo, inocuidad: INICIAL.inocuidad, huella: INICIAL.huella, viabilidad: INICIAL.viabilidad };
+    S.order = null; S.selected = null; S.revealed = false;
+    S.t0 = Date.now(); S.saved = false; S.dur = 0;
+  }
+  nuevoEstado();
+
+  /* ── almacenamiento local (sin servidor, sin datos personales) ── */
+  var DB = { runs: [], votes: [] };
+  function cargar() {
+    try {
+      var raw = window.localStorage.getItem(CFG.clave);
+      if (raw) { var o = JSON.parse(raw); DB.runs = o.runs || []; DB.votes = o.votes || []; }
+    } catch (e) { /* modo privado o file:// restringido: seguimos en memoria */ }
+  }
+  function guardar() {
+    try { window.localStorage.setItem(CFG.clave, JSON.stringify(DB)); } catch (e) {}
+  }
+  cargar();
+
+  /* ── utilidades ───────────────────────────────────────────── */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function clamp(n) { return Math.max(0, Math.min(100, n)); }
+  function metLbl(id) { for (var i = 0; i < METERS.length; i++) if (METERS[i].id === id) return METERS[i].label; return id; }
+  function metShort(id) { return { suelo: "Suelo", inocuidad: "Inocuidad", huella: "Clima", viabilidad: "Viabilidad" }[id] || id; }
+
+  /* ── avisos para lectores de pantalla ─────────────────────── */
+  var srStatus = document.getElementById("sr-status");
+  var srTimer = null;
+  function anunciar(txt) {
+    if (!srStatus) return;
+    srStatus.textContent = "";
+    if (srTimer) clearTimeout(srTimer);
+    srTimer = setTimeout(function () { srStatus.textContent = txt; }, 90);
+  }
+
+  function indice() {
+    var m = S.met;
+    return Math.round((m.suelo + m.inocuidad + m.huella + m.viabilidad) / 4);
+  }
+  function insignia(ix) {
+    if (ix >= 75) return { n: "Protocolo robusto", d: "Las condiciones del proceso, la inocuidad y la prevención están cubiertas. Es el escenario que la evidencia respalda." };
+    if (ix >= 55) return { n: "Viable, con brechas", d: "El protocolo funciona, pero deja frentes abiertos: alguna barrera de calidad, de dosis o de prevención quedó sin resolver." };
+    return { n: "Protocolo frágil", d: "El sistema depende de condiciones que no se controlan. Los efectos sobre el suelo son inciertos y los riesgos, altos." };
+  }
+
+  function votesSummary() {
+    var v = DB.votes || [], h = 0, ok = 0;
+    for (var i = 0; i < v.length; i++) { if (v[i].voto === "humano") h++; if (v[i].acierto) ok++; }
+    var n = v.length;
+    return { n: n, humanos: h, aciertos: ok, pct: n ? Math.round(h * 100 / n) : 0, pctOk: n ? Math.round(ok * 100 / n) : 0 };
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     8. Vistas
+     ══════════════════════════════════════════════════════════ */
+
+  function vIntro() {
+    return '' +
+    '<section class="screen">' +
+      '<div class="hero">' +
+        '<div class="title-wrap">' +
+          '<div class="kicker"><span class="dot"></span> Estación 4 <span class="sep"></span> ' + CFG.feria + '</div>' +
+          '<h1 class="h1">Del plato<br><span class="lime">al suelo</span></h1>' +
+          '<p class="lead">En este campus se sirven cientos de platos al día. Lo que sobra se entierra; el suelo de las áreas verdes se compacta. Ese ciclo roto es el problema que vas a resolver.</p>' +
+          '<div class="badge-row">' +
+            '<span class="chip solid">12 minutos</span>' +
+            '<span class="chip">5 decisiones</span>' +
+            '<span class="chip">4 indicadores</span>' +
+            '<span class="chip warn">Reto: humano vs. IA</span>' +
+          '</div>' +
+          '<div class="hero-actions">' +
+            '<button class="btn btn-primary" data-action="start" data-primary type="button">Aceptar el encargo →</button>' +
+            '<button class="btn btn-ghost" data-action="skip-duel" type="button">Solo el reto final</button>' +
+          '</div>' +
+          '<p class="hero-note">Escenario simulado con parámetros de un campus tipo UCR. Todas las cifras con fuente están citadas y se pueden auditar al final del recorrido.</p>' +
+        '</div>' +
+        '<div class="role">' +
+          '<div class="tag">Tu rol</div>' +
+          '<div class="role-title">Comisión Campus Circular</div>' +
+          '<p>Debes aprobar el protocolo que convertirá los restos del comedor en suelo vivo para 2035. Cada decisión mueve cuatro indicadores y ninguna opción es gratis.</p>' +
+          '<div class="role-meta">' +
+            '<div><b>1,2</b><small>ha de áreas verdes</small></div>' +
+            '<div><b>6 t</b><small>compost al año</small></div>' +
+            '<div><b>2035</b><small>horizonte</small></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function vDiag() {
+    var cards = "";
+    for (var i = 0; i < DATOS.length; i++) {
+      var d = DATOS[i];
+      cards += '<div class="data-card ' + d.c + '"><b>' + d.v + '</b><span>' + d.t + '</span><small>' + d.f + '</small></div>';
+    }
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Diagnóstico <span class="sep"></span> el ciclo está roto</div>' +
+      '<div class="split">' +
+        '<div>' +
+          '<h2 class="h2">Dos problemas que nadie conecta</h2>' +
+          '<p class="lead">El comedor paga por deshacerse de nutrientes. Las áreas verdes pagan por reponerlos. Entre los dos falta un tramo de treinta metros.</p>' +
+          '<div class="loop">' +
+            '<div class="loop-step"><span class="n">01</span><b>Comedor</b><small>restos de plato, servilletas, empaques</small></div>' +
+            '<div class="loop-arrow" aria-hidden="true">→</div>' +
+            '<div class="loop-step is-bad"><span class="n">02</span><b>Relleno sanitario</b><small>metano, lixiviados, vida útil</small></div>' +
+            '<div class="loop-arrow" aria-hidden="true">→</div>' +
+            '<div class="loop-step is-bad"><span class="n">03</span><b>Suelo compactado</b><small>sin materia orgánica ni infiltración</small></div>' +
+          '</div>' +
+          '<div class="loop-return"><span class="arrow" aria-hidden="true">↩</span><span><strong>El tramo que falta:</strong> compostaje con poda del campus y aplicación controlada en las áreas verdes.</span></div>' +
+        '</div>' +
+        '<div><div class="data-grid">' + cards + '</div></div>' +
+      '</div>' +
+      '<hr class="rule">' +
+      '<button class="btn btn-primary" data-action="to-decisions" data-primary type="button">Diseñar el protocolo →</button>' +
+    '</section>';
+  }
+
+  function vDecision() {
+    var d = DECISIONES[S.i];
+    var picked = S.picked[S.i];
+
+    var mm = "";
+    for (var j = 0; j < METERS.length; j++) {
+      var m = METERS[j];
+      mm += '<div class="mm"><div class="mm-top"><span>' + metShort(m.id) + '</span><b>' + S.met[m.id] + '</b></div>' +
+            '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + S.met[m.id] + '" aria-valuetext="' + S.met[m.id] + ' de 100" aria-label="' + m.label + '"><div class="fill fill-' + m.color + '" data-fill="' + S.met[m.id] + '"></div></div></div>';
+    }
+
+    var opts = "";
+    var fila = S.opts[S.i];
+    for (var k = 0; k < fila.length; k++) {
+      var o = fila[k].o;
+      var cls = "opt";
+      if (picked) {
+        if (fila[k].k === picked) cls += " is-picked";
+        else if (!o.best) cls += " is-dim";
+        if (o.best) cls += " is-best";
+      }
+      opts += '<button class="' + cls + '" type="button" data-pick="' + fila[k].k + '"' + (picked ? ' disabled' : '') + '>' +
+                '<span class="key">' + fila[k].k + '</span>' +
+                '<span>' + o.txt + (o.best ? '<span class="best-flag">Opción de referencia</span>' : '') + '</span>' +
+              '</button>';
+    }
+
+    var fb = "";
+    if (picked) {
+      var sel = null;
+      for (var q = 0; q < fila.length; q++) if (fila[q].k === picked) sel = fila[q].o;
+      var effs = "";
+      for (var key in sel.d) {
+        if (!sel.d.hasOwnProperty(key) || !sel.d[key]) continue;
+        var v = sel.d[key];
+        effs += '<span class="eff ' + (v > 0 ? 'up' : 'down') + '">' + metShort(key) + ' ' + (v > 0 ? '+' : '') + v + '</span>';
+      }
+      var last = (S.i === DECISIONES.length - 1);
+      fb = '<div class="feedback" id="fb" tabindex="-1" role="group" aria-labelledby="fbTitle">' +
+             '<h3 class="fb-label" id="fbTitle">Qué dice la evidencia</h3>' +
+             '<p>' + sel.fb + '</p>' +
+             '<div class="effects">' + effs + '</div>' +
+             '<div class="cite">' + sel.cit + '</div>' +
+             '<div class="fb-actions">' +
+               '<button class="btn btn-primary" data-action="next" data-primary type="button">' + (last ? "Ver el informe →" : "Siguiente decisión →") + '</button>' +
+               '<span class="hint-keys">Teclas 1 · 2 · 3 para elegir</span>' +
+             '</div>' +
+           '</div>';
+    }
+
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Decisión ' + (S.i + 1) + ' de ' + DECISIONES.length + ' <span class="sep"></span> ' + d.titulo + '</div>' +
+      '<div class="dec-head"><h2 class="h2">' + d.pregunta + '</h2></div>' +
+      '<p class="situacion">' + d.situacion + '</p>' +
+      '<div class="mini-meters">' + mm + '</div>' +
+      '<div class="opts">' + opts + '</div>' +
+      fb +
+    '</section>';
+  }
+
+  function vRes() {
+    var ix = indice();
+    var ins = insignia(ix);
+
+    var descSuelo = function (v) {
+      return v >= 70 ? "Estructura, infiltración y actividad microbiana sostenidas." :
+             v >= 45 ? "Mejoras parciales, sensibles a la dosis y al mantenimiento." :
+                       "Sin cambios estructurales: la compactación persiste.";
+    };
+    var descInoc = function (v) {
+      return v >= 70 ? "Separación y análisis funcionando como barrera." :
+             v >= 45 ? "Riesgos controlados solo en parte." :
+                       "Sales, patógenos o plásticos pueden entrar al suelo.";
+    };
+    var descHuella = function (v) {
+      return v >= 70 ? "Ciclo corto, con desvío real de metano." :
+             v >= 45 ? "Balance positivo, con pérdidas de nitrógeno." :
+                       "El desperdicio y las emisiones siguen altos.";
+    };
+    var descViab = function (v) {
+      return v >= 70 ? "El programa se sostiene sin heroísmos." :
+             v >= 45 ? "Depende de financiamiento y de personal." :
+                       "Difícil de sostener en el tiempo.";
+    };
+    var descs = { suelo: descSuelo, inocuidad: descInoc, huella: descHuella, viabilidad: descViab };
+
+    var bm = "";
+    for (var j = 0; j < METERS.length; j++) {
+      var m = METERS[j], v = S.met[m.id];
+      bm += '<div class="bm"><div class="bm-top"><b>' + m.label + '</b><span>' + v + ' / 100</span></div>' +
+            '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + v + '" aria-valuetext="' + v + ' de 100" aria-label="' + m.label + '"><div class="fill fill-' + m.color + '" data-fill="' + v + '"></div></div>' +
+            '<small>' + descs[m.id](v) + '</small></div>';
+    }
+
+    var hits = 0, cmp = "";
+    for (var i = 0; i < DECISIONES.length; i++) {
+      var d = DECISIONES[i], chosen = null, best = null, fila2 = S.opts[i];
+      for (var k = 0; k < fila2.length; k++) {
+        if (fila2[k].k === S.picked[i]) chosen = fila2[k].o;
+        if (fila2[k].o.best) best = fila2[k].o;
+      }
+      var hit = !!(chosen && chosen.best);
+      if (hit) hits++;
+      cmp += '<div class="cmp-row ' + (hit ? "hit" : "miss") + '" role="listitem">' +
+               '<span class="st" aria-hidden="true">' + (hit ? "✓" : "✗") + '</span>' +
+               '<div><b>' + d.titulo + '</b>' +
+                 '<span class="sr">' + (hit ? "Coincide con la referencia." : "Difiere de la referencia.") + '</span>' +
+                 '<small>Tu elección: ' + (chosen ? chosen.txt : "sin elegir") + '</small>' +
+                 (hit ? "" : '<small class="lime">Referencia: ' + (best ? best.txt : "") + '</small>') +
+               '</div>' +
+             '</div>';
+    }
+
+    return '' +
+    '<section class="screen">' +
+      '<h2 class="sr">Informe de resultados de la comisión</h2>' +
+      '<div class="kicker"><span class="dot"></span> Informe de la comisión <span class="sep"></span> horizonte 2035</div>' +
+      '<div class="res-top">' +
+        '<div class="score-card">' +
+          '<div class="lbl">Índice del protocolo</div>' +
+          '<div class="big">' + ix + '<span class="sr"> sobre 100</span></div>' +
+          '<div class="badge-name">' + ins.n + '</div>' +
+          '<p>' + ins.d + '</p>' +
+          '<p class="small dim" style="margin-top:12px">' + hits + ' de ' + DECISIONES.length + ' decisiones coinciden con el protocolo que la literatura respalda.</p>' +
+        '</div>' +
+        '<div class="big-meters">' + bm + '</div>' +
+      '</div>' +
+      '<div class="compare">' +
+        '<h3 class="h3" style="margin-bottom:6px">Tu protocolo frente a la evidencia</h3>' +
+        '<p class="small dim">La referencia no es una opinión: es la combinación que sostienen los 22 artículos del cuaderno.</p>' +
+        '<div role="list">' + cmp + '</div>' +
+      '</div>' +
+      '<div class="takeaways">' +
+        '<div class="tk"><span class="num">01</span><p>El compost no es automático: depende de la receta (C/N), del proceso (temperatura y aire) y de la separación en origen.</p></div>' +
+        '<div class="tk"><span class="num">02</span><p>La calidad se mide antes de aplicar. Sin umbrales nacionales, la referencia internacional es el piso, no el techo.</p></div>' +
+        '<div class="tk"><span class="num">03</span><p>Prevenir el desperdicio va antes que valorizarlo. Compostar no resuelve lo que se sirvió de más.</p></div>' +
+      '</div>' +
+      '<hr class="rule">' +
+      '<button class="btn btn-primary" data-action="to-duel" data-primary type="button">Ahora el reto final: humano vs. IA →</button>' +
+    '</section>';
+  }
+
+  function cardDuelo(letra, clave, revelado) {
+    var c = DUELO[clave];
+    var pts = "";
+    for (var i = 0; i < c.puntos.length; i++) pts += '<li>' + c.puntos[i] + '</li>';
+    var stamp = revelado
+      ? '<span class="stamp ' + (clave === "ia" ? "is-ai" : "is-human") + '">' + (clave === "ia" ? "Generado por IA" : "Equipo humano") + '</span>'
+      : '';
+    var sel = (S.selected === letra) ? " selected" : "";
+    var rev = revelado ? " revealed" : "";
+    var accion = revelado
+      ? '<div class="picked-tag">' + (S.selected === letra ? "Tu voto" : "&nbsp;") + '</div>'
+      : '<button class="btn btn-ghost btn-sm dc-vote" type="button" data-carta="' + letra + '" aria-pressed="' + (S.selected === letra) + '">Votar por la tarjeta ' + letra + '</button>';
+    var origenTxt = revelado ? (clave === "ia" ? ", generada por IA" : ", del equipo humano") : "";
+    return '<article class="duel-card' + sel + rev + '" data-carta="' + letra + '">' +
+             stamp +
+             '<span class="dc-letter" aria-hidden="true">' + letra + '</span>' +
+             '<h3 id="dt' + letra + '"><span class="sr">Tarjeta ' + letra + origenTxt + '. </span>' + c.titulo + '</h3>' +
+             '<div class="dc-meta">' + c.meta + '</div>' +
+             '<ul>' + pts + '</ul>' +
+             accion +
+           '</article>';
+  }
+
+  function vDueloIntro() {
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Reto obligatorio <span class="sep"></span> humano vs. IA</div>' +
+      '<div class="split" style="align-items:center">' +
+        '<div>' +
+          '<h2 class="h2">Dos recomendaciones.<br>Una la escribió una IA.<br><span class="lime">Adivina cuál.</span></h2>' +
+          '<p class="lead">Ambas proponen cómo usar el compost del comedor en las áreas verdes del campus. Ambas suenan razonables. Solo una resiste la auditoría.</p>' +
+          '<div class="badge-row" style="margin-top:20px">' +
+            '<span class="chip">¿Se puede verificar?</span>' +
+            '<span class="chip">¿Reconoce sus límites?</span>' +
+            '<span class="chip">¿Sirve en nuestro campus?</span>' +
+          '</div>' +
+          '<div class="hero-actions">' +
+            '<button class="btn btn-primary" data-action="to-duel-cards" data-primary type="button">Ver las dos tarjetas →</button>' +
+          '</div>' +
+          '<p class="hero-note">Sin trampa: las dos podrían ser defendibles. La diferencia no es el estilo, es la trazabilidad de cada afirmación.</p>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="kicker" style="margin-bottom:10px"><span class="dot"></span> Cómo se juega</div>' +
+          '<p class="small" style="color:#d9e6d7"><strong>1.</strong> Lean las dos tarjetas, en voz alta si están en grupo.</p>' +
+          '<p class="small" style="color:#d9e6d7"><strong>2.</strong> Discutan cuál está mejor fundamentada, no cuál suena mejor.</p>' +
+          '<p class="small" style="color:#d9e6d7"><strong>3.</strong> Voten en pantalla. No hay penalización por equivocarse.</p>' +
+          '<p class="small" style="color:#d9e6d7"><strong>4.</strong> Abran la auditoría: cada afirmación tiene fuente, o no la tiene.</p>' +
+          '<p class="small dim" style="margin-bottom:0;margin-top:14px">Este es el mismo ejercicio que hicimos con 22 artículos antes de escribir la propuesta.</p>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function vDueloVoto() {
+    var A = S.order[0], B = S.order[1];
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Reto humano vs. IA <span class="sep"></span> lean y voten</div>' +
+      '<h2 class="h2">¿Cuál está mejor fundamentada?</h2>' +
+      '<p class="situacion">Mismo problema, mismo campus, mismo año. Elijan una tarjeta y confirmen el voto. La revelación viene después.</p>' +
+      '<div class="duel-grid">' +
+        cardDuelo("A", A, false) +
+        cardDuelo("B", B, false) +
+      '</div>' +
+      '<div class="vote-bar">' +
+        '<span class="small muted" id="voteHint">' + (S.selected ? "Tarjeta " + S.selected + " seleccionada." : "Toca una tarjeta para seleccionarla.") + '</span>' +
+        '<button class="btn btn-primary" data-action="confirm-vote" data-primary type="button"' + (S.selected ? '' : ' disabled') + '>Confirmar voto →</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function claimsHTML(clave) {
+    var arr = DUELO[clave].claims, out = "";
+    for (var i = 0; i < arr.length; i++) {
+      var c = arr[i];
+      out += '<div class="claim"><span class="c-tag ' + c.tag + '">' + c.t + '</span><p>' + c.p + '</p><div class="src">' + c.s + '</div></div>';
+    }
+    return out;
+  }
+
+  function vDueloReveal() {
+    var A = S.order[0], B = S.order[1];
+    var s = votesSummary();
+    var votoClave = S.selected === "A" ? A : B;
+    var acerto = votoClave === "humano";
+
+    var metodo = "";
+    for (var i = 0; i < DUELO.metodo.length; i++) metodo += '<div class="mth"><b>' + DUELO.metodo[i].b + '</b><p>' + DUELO.metodo[i].p + '</p></div>';
+
+    var titulo;
+    if (!s.n) titulo = "Ahora sí: quién escribió qué.";
+    else if (s.pct >= 60) titulo = "La mayoría eligió la tarjeta verificable.";
+    else if (s.pct <= 40) titulo = "La mayoría eligió la que sonaba más segura.";
+    else titulo = "El público se dividió casi por mitades.";
+
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Revelación <span class="sep"></span> la tarjeta ' + (A === "humano" ? "A" : "B") + ' era del equipo</div>' +
+      '<h2 class="h2">' + titulo + '</h2>' +
+      '<p class="situacion">No falló el estilo: falló la trazabilidad. La tarjeta generada por IA inventó un dato, omitió un riesgo y propuso una dosis que ningún estudio sostiene. La del equipo admite lo que no sabe, y eso es lo que la hace verificable.</p>' +
+      '<div class="duel-grid">' +
+        cardDuelo("A", A, true) +
+        cardDuelo("B", B, true) +
+      '</div>' +
+      '<div class="tally">' +
+        '<div class="lbl small dim" style="letter-spacing:.14em;text-transform:uppercase">Votos en este dispositivo</div>' +
+        '<div class="t-num">' + s.pct + '%</div>' +
+        '<div class="small" style="color:#d9e6d7">eligió la tarjeta del equipo humano antes de la revelación (' + s.humanos + ' de ' + s.n + ' votos).</div>' +
+        '<div class="t-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.pct + '" aria-label="Porcentaje que eligió la tarjeta del equipo humano"><span data-fill="' + s.pct + '"></span></div>' +
+        '<div class="small dim">' + (acerto ? "Tu voto fue correcto." : "Tu voto fue por la tarjeta de la IA. Es el resultado más común: la fluidez se confunde con rigor.") + '</div>' +
+      '</div>' +
+      '<div class="reveal-note">' +
+        '<strong>El punto no es que la IA “mienta”.</strong> Es que produce texto plausible sin cadena de verificación. El juicio humano no consistió en escribir mejor: consistió en abrir los 22 artículos y comprobar cada cifra.' +
+      '</div>' +
+      '<div class="audit">' +
+        '<h3 class="h3">Auditoría, afirmación por afirmación</h3>' +
+        '<p class="small dim">Abran las dos. El contraste es el contenido de la actividad.</p>' +
+        '<details open><summary>Tarjeta de la IA <span class="chip bad">5 fallas</span></summary><div class="claims">' + claimsHTML("ia") + '</div></details>' +
+        '<details><summary>Tarjeta del equipo humano <span class="chip ok">verificable</span></summary><div class="claims">' + claimsHTML("humano") + '</div></details>' +
+      '</div>' +
+      '<h3 class="h3" style="margin-top:30px">El método que usamos</h3>' +
+      '<div class="method">' + metodo + '</div>' +
+      '<hr class="rule">' +
+      '<button class="btn btn-primary" data-action="to-close" data-primary type="button">Cerrar la estación →</button>' +
+    '</section>';
+  }
+
+  function vClose() {
+    var s = votesSummary();
+    var qr = "";
+    if (CFG.qr) {
+      qr = '<img src="' + CFG.qr + '" alt="Código QR del cuaderno de NotebookLM" onerror="this.style.display=\'none\'">';
+    }
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Cierre <span class="sep"></span> lo que te llevas</div>' +
+      '<h2 class="h2">El suelo no se regenera solo.<br><span class="lime">Se decide.</span></h2>' +
+      '<div class="close-grid">' +
+        '<div>' +
+          '<p class="lead">Cerrar el ciclo entre el comedor y las áreas verdes es posible, pero es un sistema: receta, proceso, personas y presupuesto. Falla cualquiera y el compost se vuelve un problema disfrazado de solución.</p>' +
+          '<div class="leave">' +
+            '<div class="it"><span class="b">1</span><p><strong>La evidencia existe, pero no para nuestro campus.</strong> No hay un solo estudio que mida compost de comedor sobre suelo universitario costarricense. Ese es el hueco que dejamos abierto.</p></div>' +
+            '<div class="it"><span class="b">2</span><p><strong>La calidad se decide en el balde.</strong> La separación en origen y la poda del campus son tan importantes como la pila de compost.</p></div>' +
+            '<div class="it"><span class="b">3</span><p><strong>Prevenir es el primer eslabón.</strong> Compostar lo inevitable es cierre de ciclo; compostar lo evitable es maquillaje.</p></div>' +
+          '</div>' +
+          '<div class="reveal-note" style="margin-top:24px">' +
+            '<strong>Pregunta para llevarse:</strong> si mañana vuelves a tu comedor, ¿qué mirarías distinto?' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="qr-box">' +
+            qr +
+            '<div class="small" style="color:#dfe9dc;margin-bottom:10px">El cuaderno completo: 20+ artículos, notas y auditoría de IA.</div>' +
+            '<a class="btn btn-ghost btn-sm" href="' + CFG.notebook + '" target="_blank" rel="noopener">Abrir NotebookLM</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fair-data">' +
+        '<div class="kicker" style="margin-bottom:8px"><span class="dot"></span> Datos de la feria</div>' +
+        '<div class="fd-grid">' +
+          '<div><b>' + DB.runs.length + '</b><small>partidas jugadas</small></div>' +
+          '<div><b>' + s.n + '</b><small>votos registrados</small></div>' +
+          '<div><b>' + s.pct + '%</b><small>eligió la tarjeta humana</small></div>' +
+          '<div><b>' + s.pctOk + '%</b><small>acertó el origen</small></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button class="btn btn-primary" data-action="new" type="button">Nueva partida</button>' +
+          '<button class="btn btn-ghost" data-action="csv" type="button">Descargar datos (.csv)</button>' +
+          '<button class="btn btn-ghost" data-action="refs" type="button">Referencias y créditos</button>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function vRefs() {
+    var refs = "";
+    for (var i = 0; i < REFS.length; i++) refs += '<p>' + REFS[i] + '</p>';
+    return '' +
+    '<section class="screen">' +
+      '<div class="kicker"><span class="dot"></span> Créditos <span class="sep"></span> transparencia</div>' +
+      '<h2 class="h2">De dónde sale cada dato</h2>' +
+      '<p class="lead">Esta actividad es el producto de un seminario de realidad nacional. Las fuentes están en el cuaderno de NotebookLM y son las mismas que sostienen el informe escrito.</p>' +
+      '<div class="card" style="margin-top:22px">' +
+        '<p class="small"><strong>' + CFG.feria + '</strong> · ' + CFG.curso + '<br>' + CFG.escuela + '</p>' +
+        '<p class="small muted" style="margin-bottom:0">Equipo: Axel Rojas Retana (C36944) · Esteban Daniel Alvarado Murillo (C5C361) · Juan José Víquez Ríos (C38567). Docente: Dra. Mónica Arias Monge.</p>' +
+      '</div>' +
+      '<div class="card" style="margin-top:14px">' +
+        '<p class="small" style="margin-bottom:6px"><strong>Uso de IA en este proyecto</strong></p>' +
+        '<p class="small muted" style="margin-bottom:0">La IA se usó para buscar, resumir y organizar literatura (fases 1 y 2). La discusión, la propuesta y las conclusiones son de autoría del equipo, sin IA, según lo exige la guía. El reto “humano vs. IA” de esta actividad expone deliberadamente los errores que detectamos en las respuestas generadas: un dato inventado, una atribución falsa y una omisión de riesgo.</p>' +
+      '</div>' +
+      '<h3 class="h3" style="margin-top:30px">Referencias</h3>' +
+      '<div class="refs">' + refs + '</div>' +
+      '<hr class="rule">' +
+      '<button class="btn btn-ghost" data-action="close" data-primary type="button">Volver al cierre</button>' +
+    '</section>';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     9. Render y navegación
+     ══════════════════════════════════════════════════════════ */
+  var stage = $("#stage");
+  var pbar = $("#pbar");
+  var primerRender = true;
+
+  function viewHTML() {
+    switch (S.view) {
+      case "intro": return vIntro();
+      case "diag": return vDiag();
+      case "dec": return vDecision();
+      case "res": return vRes();
+      case "duel-intro": return vDueloIntro();
+      case "duel-voto": return vDueloVoto();
+      case "duel-reveal": return vDueloReveal();
+      case "close": return vClose();
+      case "refs": return vRefs();
+      default: return vIntro();
+    }
+  }
+
+  function progreso() {
+    if (S.view === "intro") return 4;
+    if (S.view === "diag") return 14;
+    if (S.view === "dec") return 20 + S.i * 12;
+    if (S.view === "res") return 82;
+    if (S.view.indexOf("duel") === 0) return 90;
+    return 100;
+  }
+
+  function render(keepScroll) {
+    var anim = S.view + ":" + S.i + ":" + (S.picked[S.i] || "") + ":" + (S.revealed ? "r" : "");
+    if (!keepScroll) { stage.style.opacity = "0"; }
+    stage.innerHTML = viewHTML();
+    stage.style.opacity = "1";
+    pbar.style.width = progreso() + "%";
+    pintar();
+    if (!keepScroll) {
+      window.scrollTo(0, 0);
+      if (stage.scrollTop) stage.scrollTop = 0;
+      if (!primerRender) {
+        var obj = stage.querySelector("h1, h2");
+        if (!obj) obj = stage.querySelector(".screen");
+        if (obj) { obj.setAttribute("tabindex", "-1"); obj.focus({ preventScroll: true }); }
+      }
+      primerRender = false;
+    }
+    stage.setAttribute("data-view", anim);
+    var nombres = {
+      intro: "Inicio", diag: "Diagnóstico", dec: "Decisión " + (S.i + 1) + " de " + DECISIONES.length,
+      res: "Informe de resultados", "duel-intro": "Reto humano contra IA", "duel-voto": "Vota la tarjeta",
+      "duel-reveal": "Revelación", close: "Cierre", refs: "Referencias"
+    };
+    document.title = (nombres[S.view] || "Actividad") + " · Del Plato al Suelo 2035";
+  }
+
+  function pintar() {
+    window.requestAnimationFrame(function () {
+      $$("[data-fill]").forEach(function (n) {
+        n.style.width = (n.getAttribute("data-fill") || 0) + "%";
+      });
+    });
+  }
+
+  function guardarPartida() {
+    if (S.saved) return;
+    S.saved = true;
+    S.dur = Math.round((Date.now() - S.t0) / 1000);
+    var decs = S.picked.join("|");
+    var aciertos = 0;
+    for (var i = 0; i < S.opts.length; i++) {
+      var f = S.opts[i];
+      for (var j = 0; j < f.length; j++) if (f[j].k === S.picked[i] && f[j].o.best) aciertos++;
+    }
+    DB.runs.push({
+      id: "r" + Date.now().toString(36),
+      fecha: new Date().toISOString(),
+      duracion: S.dur,
+      decisiones: decs,
+      aciertos: aciertos,
+      suelo: S.met.suelo, inocuidad: S.met.inocuidad, huella: S.met.huella, viabilidad: S.met.viabilidad,
+      indice: indice(), insignia: insignia(indice()).n
+    });
+    guardar();
+  }
+
+  function elegir(k) {
+    if (S.picked[S.i]) return;
+    var fila = S.opts[S.i], op = null;
+    for (var i = 0; i < fila.length; i++) if (fila[i].k === k) op = fila[i].o;
+    if (!op) return;
+    S.picked[S.i] = k;
+    for (var key in op.d) {
+      if (op.d.hasOwnProperty(key)) S.met[key] = clamp(S.met[key] + op.d[key]);
+    }
+    render(true);
+    var fb = $("#fb");
+    if (fb) {
+      fb.focus({ preventScroll: true });
+      setTimeout(function () { fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+    }
+    anunciar("Indicadores actualizados: salud del suelo " + S.met.suelo + ", inocuidad " + S.met.inocuidad +
+             ", balance climático " + S.met.huella + ", viabilidad institucional " + S.met.viabilidad + ", todos sobre 100.");
+  }
+
+  function ir(v) {
+    S.view = v;
+    if (v === "res") { if (S.picked.some(function (x) { return x; })) guardarPartida(); }
+    if (v === "dec") { S.i = Math.min(S.i, DECISIONES.length - 1); }
+    if (v === "duel-voto" && !S.order) {
+      S.order = Math.random() < 0.5 ? ["ia", "humano"] : ["humano", "ia"];
+      S.selected = null;
+      S.revealed = false;
+    }
+    render();
+    if (v === "res") {
+      var ix2 = indice();
+      anunciar("Índice del protocolo: " + ix2 + " de 100. Insignia: " + insignia(ix2).n + ".");
+    }
+  }
+
+  function accion(a) {
+    switch (a) {
+      case "start": ir("diag"); break;
+      case "skip-duel": ir("duel-intro"); break;
+      case "to-decisions": S.i = 0; ir("dec"); break;
+      case "next":
+        if (S.i < DECISIONES.length - 1) { S.i++; ir("dec"); }
+        else { ir("res"); }
+        break;
+      case "to-duel": ir("duel-intro"); break;
+      case "to-duel-cards": ir("duel-voto"); break;
+      case "confirm-vote": confirmarVoto(); break;
+      case "to-close": ir("close"); break;
+      case "close": ir("close"); break;
+      case "refs": ir("refs"); break;
+      case "new": reiniciar(); break;
+      case "csv": descargarCSV(); break;
+    }
+  }
+
+  function confirmarVoto() {
+    if (!S.selected) return;
+    var claveVotada = S.selected === "A" ? S.order[0] : S.order[1];
+    DB.votes.push({
+      fecha: new Date().toISOString(),
+      voto: claveVotada,
+      acierto: claveVotada === "humano"
+    });
+    guardar();
+    S.revealed = true;
+    S.view = "duel-reveal";
+    render();
+    var s = votesSummary();
+    anunciar("Voto registrado. La tarjeta A era " + (S.order[0] === "ia" ? "generada por IA" : "del equipo humano") +
+             " y la tarjeta B era " + (S.order[1] === "ia" ? "generada por IA" : "del equipo humano") +
+             ". " + s.pct + " por ciento de los votos de este dispositivo eligió la tarjeta humana.");
+  }
+
+  function reiniciar() {
+    nuevoEstado();
+    reiniciarTimer();
+    render();
+  }
+
+  function descargarCSV() {
+    var filas = [];
+    filas.push(["tipo", "fecha", "id", "duracion_s", "aciertos", "suelo", "inocuidad", "huella", "viabilidad", "indice", "insignia", "decisiones", "voto", "acierto"]);
+    DB.runs.forEach(function (r) {
+      filas.push(["partida", r.fecha, r.id, r.duracion, r.aciertos, r.suelo, r.inocuidad, r.huella, r.viabilidad, r.indice, r.insignia, r.decisiones, "", ""]);
+    });
+    DB.votes.forEach(function (v, i) {
+      filas.push(["voto_duelo", v.fecha, "v" + i, "", "", "", "", "", "", "", "", "", v.voto, v.acierto ? 1 : 0]);
+    });
+    var csv = filas.map(function (f) {
+      return f.map(function (c) {
+        var s = String(c == null ? "" : c);
+        return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(",");
+    }).join("\r\n");
+    var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "agrolab2035-datos-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  /* ── eventos ──────────────────────────────────────────────── */
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var t = el.closest("[data-action],[data-pick],[data-carta],[data-jump],[data-goto]");
+    if (!t) return;
+
+    if (t.hasAttribute("data-jump")) {
+      var j = t.getAttribute("data-jump");
+      if (j === "refs") ir("refs");
+      return;
+    }
+    if (t.hasAttribute("data-goto")) {
+      var g = t.getAttribute("data-goto");
+      alternarGuia(false, true);
+      if (g.indexOf("dec") === 0) { S.i = parseInt(g.slice(3) || "0", 10) || 0; ir("dec"); }
+      else if (g === "duel") ir("duel-intro");
+      else ir(g);
+      return;
+    }
+    if (t.hasAttribute("data-pick")) { elegir(t.getAttribute("data-pick")); return; }
+    if (t.hasAttribute("data-carta")) {
+      if (S.revealed) return;
+      S.selected = t.getAttribute("data-carta");
+      render(true);
+      var btn = document.querySelector('.dc-vote[data-carta="' + S.selected + '"]');
+      if (btn) btn.focus({ preventScroll: true });
+      anunciar("Tarjeta " + S.selected + " seleccionada. Confirma el voto cuando quieras.");
+      var vb = document.querySelector(".vote-bar");
+      if (vb) setTimeout(function () { vb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 50);
+      return;
+    }
+    if (t.hasAttribute("data-action")) { accion(t.getAttribute("data-action")); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+
+    if (k === "Escape") {
+      if (guia.classList.contains("open")) { cerrarGuia(); e.preventDefault(); }
+      return;
+    }
+    if (k === "g" || k === "G") { alternarGuia(); e.preventDefault(); return; }
+    if (k === "t" || k === "T") { alternarTexto(); e.preventDefault(); return; }
+
+    if (S.view === "dec" && /^[1-3]$/.test(k)) {
+      var filaK = S.opts[S.i], idx = parseInt(k, 10) - 1;
+      if (filaK[idx]) { elegir(filaK[idx].k); e.preventDefault(); }
+      return;
+    }
+    if (S.view === "duel-voto" && /^[12]$/.test(k)) {
+      S.selected = k === "1" ? "A" : "B";
+      render(true);
+      var bSel = document.querySelector('.dc-vote[data-carta="' + S.selected + '"]');
+      if (bSel) bSel.focus({ preventScroll: true });
+      anunciar("Tarjeta " + S.selected + " seleccionada.");
+      e.preventDefault();
+      return;
+    }
+    if (k === "Enter" && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY") {
+      var ae = document.activeElement;
+      if (ae && ae.hasAttribute && ae.hasAttribute("data-carta")) { ae.click(); e.preventDefault(); return; }
+      var p = document.querySelector("[data-primary]");
+      if (p && !p.disabled) { p.click(); e.preventDefault(); }
+    }
+  });
+
+  /* ── guion, cronómetro y ajustes ──────────────────────────── */
+  var guia = $("#guide"), scrim = $("#scrim");
+  function alternarGuia(abrir, sinFoco) {
+    var on = (typeof abrir === "boolean") ? abrir : !guia.classList.contains("open");
+    guia.classList.toggle("open", on);
+    guia.setAttribute("aria-hidden", on ? "false" : "true");
+    scrim.classList.toggle("on", on);
+    var shell = document.querySelector(".shell");
+    if (on) { if (shell) shell.setAttribute("inert", ""); }
+    else { if (shell) shell.removeAttribute("inert"); }
+    if (on) {
+      $("#guideTitle").focus();
+      anunciar("Guion del estand abierto. Tiempo de la estación, pasos y controles. Pulsa Escape para cerrar.");
+    } else if (!sinFoco) {
+      $("#btnGuide").focus();
+    }
+  }
+  function cerrarGuia(sinFoco) { alternarGuia(false, sinFoco); }
+
+  $("#btnGuide").addEventListener("click", function () { alternarGuia(); });
+  $("#btnCloseGuide").addEventListener("click", function () { cerrarGuia(); });
+  scrim.addEventListener("click", function () { cerrarGuia(); });
+
+  var tLeft = CFG.duracion, tRun = false, tInt = null;
+  function pintarTimer() {
+    var m = Math.floor(Math.max(0, tLeft) / 60), s = Math.max(0, tLeft) % 60;
+    var el = $("#timerText");
+    el.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    $("#timer").classList.toggle("low", tLeft <= 120);
+  }
+  function tick() {
+    if (!tRun) return;
+    tLeft--;
+    pintarTimer();
+    if (tLeft <= 0) { tRun = false; $("#btnTimer").textContent = "Iniciar"; }
+  }
+  function iniciarTimer() {
+    tRun = !tRun;
+    $("#btnTimer").textContent = tRun ? "Pausar" : "Iniciar";
+    if (tRun && !tInt) tInt = setInterval(tick, 1000);
+  }
+  function reiniciarTimer() {
+    tRun = false; tLeft = CFG.duracion;
+    $("#btnTimer").textContent = "Iniciar";
+    pintarTimer();
+  }
+  $("#btnTimer").addEventListener("click", iniciarTimer);
+  $("#btnTimerReset").addEventListener("click", reiniciarTimer);
+  pintarTimer();
+
+  function alternarTexto() {
+    var on = document.documentElement.classList.toggle("big");
+    try { window.localStorage.setItem(CFG.clave + ".big", on ? "1" : "0"); } catch (e) {}
+  }
+  try {
+    if (window.localStorage.getItem(CFG.clave + ".big") === "1") document.documentElement.classList.add("big");
+  } catch (e) {}
+
+  $("#btnBig").addEventListener("click", alternarTexto);
+  $("#btnNew").addEventListener("click", function () { alternarGuia(false, true); reiniciar(); });
+  $("#btnCsv").addEventListener("click", descargarCSV);
+  $("#btnWipe").addEventListener("click", function () {
+    if (!window.confirm("¿Borrar las partidas y votos guardados en este dispositivo?")) return;
+    DB.runs = []; DB.votes = [];
+    guardar();
+    render(true);
+    anunciar("Datos del dispositivo borrados.");
+    $("#btnCloseGuide").focus();
+  });
+
+  /* ── arranque ─────────────────────────────────────────────── */
+  render();
+})();
+</script>
+</body>
+</html>
