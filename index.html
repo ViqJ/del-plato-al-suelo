@@ -600,8 +600,9 @@ html.big .saltar{font-size:1rem}
     escuela: "Escuela de Tecnología de Alimentos · Universidad de Costa Rica",
     // Pega aquí el enlace de acceso compartido del cuaderno de NotebookLM
     notebook: "https://notebook.google.com/notebook/38104509-912e-46d2-b281-45e2d09f2ea8?pli=1",
-    // Si pones un archivo qr.png junto a este index.html, se muestra solo.
-    qr: "qr.png",
+    // QR de la actividad, incrustado como imagen (sin archivos extra).
+    // Para cambiarlo, reemplaza el data URI por "qr.png" y coloca el archivo al lado.
+    qr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAGkAQMAAABEgsN2AAAABlBMVEX///8LEg7G22FLAAACQElEQVR4nO2bTW7CMBBGg1h02SNwlB6NHo2j9AhdskC48xvsRFRRAdmV3reB2POymoxmxuMJIYRQF32UWV/T9F7KZTqU8m17O/kt54UJFNQ41DX+7GVp3hVqX4puKVWbQEG9iBJvLeVklFm7F8uS/Rp1M4GCGpvSmHuUtSsU1P+hRGJtPv8p/3e6AQU1MuXKJcsznFJtyFKgoB6n1C9dFnuPUn8ZtS+njVUbFFQnqpGsi7X7fFAbBAXViWp7Du7z6t0SsWXrvUxv0XsQXaCgXkXpo2xJq8A0111iohmsrx6MhoIai6po7x6YsvfVfhZrQUF1pyoTidhGedWWvS8xOUNBDUmJsjSTfDd7YPYir9qyHbGs2qCgnkZJWiCU5rtz79VPECypyOQiwjMU1EDUrnLoqvclynDsJwnVMxTUMJQreg1emlXnX2ZtVdupithQUCNQulQdLmi+odbaMStRxelnsfB5KKinUjYiUGUOOQcrMdhfFC/U3tctc4CCGoKKLZ05CGvJHCaj4tzBYq+bQEENRcWRmG9ZhG7y3lV8h4J6GVV5r3mz0flC0ypiQ0F1pxrJ+lx3RR3mJwcee+8ICqoTldWaO3TmvU4tp7ihoAaj1oPd1fSsp8TW+/p9YhwK6lHKXdOWLN91ZexNiRc3U4tQUINRU9zk8jlEy39jNHHL/S8oqJ6UnXu1PYfqBs39LwUKqhPlyogd5w7y7DdobjcXWp+Hgnomla6pMTc6t+Gq8wnCegYGCmoECiGE0F/1AwrNTusoUAf9AAAAAElFTkSuQmCC",
     duracion: 15 * 60, // segundos del cronómetro
     clave: "agrolab2035.v1"
   };
@@ -1284,8 +1285,8 @@ html.big .saltar{font-size:1rem}
         '<div>' +
           '<div class="qr-box">' +
             qr +
-            '<div class="small" style="color:#dfe9dc;margin-bottom:10px">El cuaderno completo: 20+ artículos, notas y auditoría de IA.</div>' +
-            '<a class="btn btn-ghost btn-sm" href="' + CFG.notebook + '" target="_blank" rel="noopener">Abrir NotebookLM</a>' +
+            '<div class="small" style="color:#dfe9dc;margin-bottom:10px">Escanea para abrir esta actividad en tu teléfono. El cuaderno con los 20+ artículos está en el botón.</div>' +
+            '<a class="btn btn-ghost btn-sm" href="' + CFG.notebook + '" target="_blank" rel="noopener">Abrir el cuaderno (NotebookLM)</a>' +
           '</div>' +
         '</div>' +
       '</div>' +
